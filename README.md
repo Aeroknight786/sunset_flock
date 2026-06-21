@@ -6,7 +6,7 @@ Barrel Room Demo shows how a high-demand venue can turn waiting time into a coor
 
 ## Live Demo
 
-GitHub Pages URL: `https://<your-github-username>.github.io/sunset_flock/`
+GitHub Pages URL: `https://aeroknight786.github.io/sunset_flock/`
 
 The app is fully static and does not require a hosted backend. A Pages workflow template is included at `docs/github/pages.yml`; copy it to `.github/workflows/pages.yml` after your GitHub token has the `workflow` scope, or create the same workflow through the GitHub UI.
 
