@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Barrel Room Demo</title>
+    <script>
+      var repo = '/sunset_flock';
+      var path = window.location.pathname;
+      var next = path.indexOf(repo) === 0 ? path.slice(repo.length) : path;
+      var query = window.location.search || '';
+      var hash = window.location.hash || '';
+      window.location.replace(repo + '/?route=' + encodeURIComponent(next + query + hash));
+    </script>
+  </head>
+  <body>
+    Redirecting to Barrel Room Demo...
+  </body>
+</html>
