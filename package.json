@@ -1,17 +1,15 @@
 {
-  "name": "barrel-room-demo",
+  "name": "sunset-flock",
   "version": "0.1.0",
   "private": true,
-  "description": "A static product demo for The Barrel Room queue, pre-order, and shared cart flow.",
+  "description": "The Barrel Room configuration of Flock's mobile queue, pre-order, shared cart, and staff floor surface.",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5187 --strictPort",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
     "test:e2e": "playwright test",
-    "check": "npm run typecheck && npm run test && npm run build && npm run test:e2e"
+    "check": "npm run build && npm run test:e2e"
   },
   "dependencies": {
     "vite": "^7.3.0"
@@ -20,8 +18,6 @@
     "esbuild": "^0.28.1"
   },
   "devDependencies": {
-    "@playwright/test": "^1.58.2",
-    "typescript": "^5.9.3",
-    "vitest": "^4.0.15"
+    "@playwright/test": "^1.58.2"
   }
 }

@@ -1,83 +1,79 @@
-# Barrel Room Demo
+# Sunset Flock PRD
 
-A static product demo for a restaurant queue, pre-order, and shared cart flow.
+Sunset Flock is the Barrel Room configuration of Flock: a mobile-first restaurant flow for waitlisted guests, pre-orders, shared party carts, seating handoff, and staff floor control.
 
-Barrel Room Demo shows how a high-demand venue can turn waiting time into a coordinated ordering flow. Guests join from a browser, build the first round together, and staff manage queue movement from one lightweight board.
+## Product Summary
 
-## Live Demo
+The Barrel Room has high-intent walk-in demand, limited host attention, and an opportunity to convert waiting time into a prepared first round. Flock gives guests a phone-native queue identity, lets the party build a pre-order before seating, and gives staff a single floor board for notify, seat, remove, and closeout actions.
 
-GitHub Pages URL: `https://aeroknight786.github.io/sunset_flock/`
+## Target Venue
 
-The app is fully static and does not require a hosted backend. A Pages workflow template is included at `docs/github/pages.yml`; copy it to `.github/workflows/pages.yml` after your GitHub token has the `workflow` scope, or create the same workflow through the GitHub UI.
+- Venue: The Barrel Room, Koramangala.
+- Guest surface: queue join, status, pre-order, invite/share, seated table ordering.
+- Staff surface: OTP sign-in, live queue, notify, seat by OTP, table state, history, operational controls.
+- Manager phone for evaluation: `9000000002`.
+- One-time code: `123456`.
 
-## What It Demonstrates
+## Problem
 
-- Guest queue join with a deterministic live wait state
-- Menu browsing and shared pre-order cart
-- Invite simulation for another diner joining the same cart
-- Mock deposit capture that locks the pre-order
-- Staff queue board with notify, seat, and remove controls
-- Browser-local persistence so the flow survives refresh
+Busy venues lose revenue and guest confidence when the host desk, ordering, and table readiness are split across verbal updates, WhatsApp threads, and manual floor memory. Guests wait without a clear next action, while staff have to repeatedly answer status questions and re-key context when a table opens.
 
-Payments, messaging, kitchen handoff, and long-term storage are simulated. The goal is to communicate the product loop clearly from a public repository, not to process real transactions.
+## Goals
 
-## Walkthrough
+- Make queue status feel transparent without requiring an app install.
+- Turn waiting time into a structured pre-order and deposit-backed intent signal.
+- Let multiple diners collaborate on a party cart from their own phones.
+- Give staff a fast floor board that preserves OTP verification and table assignment.
+- Keep the public repository focused enough for founder-profile review: one venue, one product story, no backend secrets, no unrelated operational archive.
 
-1. Open the guest demo and join the queue.
-2. Build a pre-order from the menu.
-3. Invite another diner or use the in-app simulation.
-4. Pay the mock deposit to lock the first round.
-5. Open the staff board.
-6. Notify and seat the same party.
-7. Return to the guest view to see the seated state.
+## Guest Requirements
 
-For a tighter script, see [docs/demo-script.md](docs/demo-script.md).
+- A guest can open the Barrel Room surface and join the queue with name, phone, party size, seating preference, and notes.
+- A guest receives a 6-digit OTP identity and a live status screen.
+- A waiting guest can browse the Barrel Room menu and lock a pre-order with a deposit state.
+- A guest can invite another diner into the party session through a share panel.
+- A seated guest can browse the menu, build a shared table round, and view bill progress.
+- Guest state persists in the browser across refreshes.
 
-## Local Development
+## Staff Requirements
 
-```bash
-npm install
-npm run dev
-```
+- Staff can sign in with the configured Barrel Room manager phone and one-time code.
+- Staff can see live waiting and seated parties.
+- Staff can notify the next party and set a return window.
+- Staff can seat a party only after OTP verification.
+- Staff can update table state and review recent queue history.
+- Staff can remove, cancel, reorder, and close entries from the floor board.
 
-Open `http://localhost:5187`.
+## Scope
 
-## Checks
+Included:
 
-```bash
-npm run typecheck
-npm run test
-npm run build
-npm run test:e2e
-```
+- Original Flock web UI configured for The Barrel Room.
+- Static browser-local adapter for the API routes needed by guest and staff flows.
+- Barrel Room fixture data: venue settings, tables, staff identities, and menu.
+- GitHub Pages-compatible routing for direct links under `/sunset_flock`.
 
-The end-to-end suite starts the Vite dev server automatically.
+Excluded:
 
-## Project Structure
+- Production backend services, databases, secrets, payment processors, POS sync, and notification providers.
+- Other venue configurations.
+- Operational runbooks, migrations, logs, pitch materials, and private environment files.
 
-```text
-src/demo-data.ts   Barrel Room venue, menu, and table data
-src/store.ts       Typed browser-local demo state engine
-src/app.ts         Static routes and UI interactions
-src/styles.css     Barrel Room visual system
-tests/             Unit and browser journey tests
-docs/              Short demo script for visitors
-```
+## Product Principles
 
-## Screenshots
+- Preserve the real Flock interaction model rather than replacing it with a simplified presentation shell.
+- Be honest about public-repo boundaries: integrations are represented locally, while the product flow remains intact.
+- Optimize for a reviewer who wants to understand readiness in under two minutes.
+- Keep naming, metadata, and visible copy centered on Sunset Flock and The Barrel Room.
 
-### Landing
+## Success Criteria
 
-![Barrel Room Demo landing page](docs/screenshots/landing.png)
+- A reviewer can understand the product loop from the first screen.
+- Guest join, pre-order, invite/share, staff notify, and staff seat all work in a fresh browser.
+- Refreshing guest or staff pages does not lose active local state.
+- Mobile guest screens remain usable without clipping or horizontal overflow.
+- The repository has no unrelated venue artifacts, private config, or operational clutter.
 
-### Staff Board
+## Public Surface
 
-![Barrel Room staff queue board](docs/screenshots/staff-board.png)
-
-### Mobile Guest View
-
-![Barrel Room mobile guest queue view](docs/screenshots/mobile-guest.png)
-
-## Design Notes
-
-This repo is intentionally small and presentation-oriented. It avoids backend setup, secrets, operational history, and venue variants so a visitor can understand the product quickly.
+Live product surface: [sunset_flock on GitHub Pages](https://aeroknight786.github.io/sunset_flock/)
